@@ -72,9 +72,16 @@ describe('wizard flow', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Continuer' }))
     await user.click(await screen.findByRole('button', { name: 'Continuer' }))
-    await user.click(await screen.findByRole('radio', { name: /Flocons d’avoine/ }))
-    await user.click(await screen.findByRole('radio', { name: /Œufs entiers/ }))
-    await user.click(await screen.findByRole('radio', { name: /Jaune d’œuf/ }))
+    const oats = await screen.findByRole('radio', { name: /Flocons d’avoine/ })
+    const eggs = await screen.findByRole('radio', { name: /Œufs entiers/ })
+    const eggYolk = await screen.findByRole('radio', { name: /Jaune d’œuf/ })
+
+    await user.click(oats)
+    expect(oats).toHaveAttribute('aria-checked', 'true')
+    await user.click(eggs)
+    expect(eggs).toHaveAttribute('aria-checked', 'true')
+    await user.click(eggYolk)
+    expect(eggYolk).toHaveAttribute('aria-checked', 'true')
     await user.click(screen.getByRole('button', { name: /Composer mon repas/ }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent(

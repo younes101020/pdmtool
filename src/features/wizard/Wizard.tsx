@@ -324,42 +324,54 @@ export function Wizard() {
 
           {step === 2 && (
             <div className="food-groups">
-              <FoodGroup
-                name="carbohydrateFoodId"
-                title="Glucides"
-                description="Votre base d’énergie"
-                foods={foodsByCategory.carbohydrate}
-                value={form.state.values.carbohydrateFoodId}
-                error={errors.carbohydrateFoodId}
-                onSelect={(value) => {
-                  form.setFieldValue('carbohydrateFoodId', value)
-                  clearFieldError('carbohydrateFoodId')
-                }}
-              />
-              <FoodGroup
-                name="proteinFoodId"
-                title="Protéines"
-                description="La construction musculaire"
-                foods={foodsByCategory.protein}
-                value={form.state.values.proteinFoodId}
-                error={errors.proteinFoodId}
-                onSelect={(value) => {
-                  form.setFieldValue('proteinFoodId', value)
-                  clearFieldError('proteinFoodId')
-                }}
-              />
-              <FoodGroup
-                name="fatFoodId"
-                title="Lipides"
-                description="L’équilibre de votre assiette"
-                foods={foodsByCategory.fat}
-                value={form.state.values.fatFoodId}
-                error={errors.fatFoodId}
-                onSelect={(value) => {
-                  form.setFieldValue('fatFoodId', value)
-                  clearFieldError('fatFoodId')
-                }}
-              />
+              <form.Field name="carbohydrateFoodId">
+                {(field) => (
+                  <FoodGroup
+                    name="carbohydrateFoodId"
+                    title="Glucides"
+                    description="Votre base d’énergie"
+                    foods={foodsByCategory.carbohydrate}
+                    value={field.state.value}
+                    error={errors.carbohydrateFoodId}
+                    onSelect={(value) => {
+                      field.handleChange(value)
+                      clearFieldError('carbohydrateFoodId')
+                    }}
+                  />
+                )}
+              </form.Field>
+              <form.Field name="proteinFoodId">
+                {(field) => (
+                  <FoodGroup
+                    name="proteinFoodId"
+                    title="Protéines"
+                    description="La construction musculaire"
+                    foods={foodsByCategory.protein}
+                    value={field.state.value}
+                    error={errors.proteinFoodId}
+                    onSelect={(value) => {
+                      field.handleChange(value)
+                      clearFieldError('proteinFoodId')
+                    }}
+                  />
+                )}
+              </form.Field>
+              <form.Field name="fatFoodId">
+                {(field) => (
+                  <FoodGroup
+                    name="fatFoodId"
+                    title="Lipides"
+                    description="L’équilibre de votre assiette"
+                    foods={foodsByCategory.fat}
+                    value={field.state.value}
+                    error={errors.fatFoodId}
+                    onSelect={(value) => {
+                      field.handleChange(value)
+                      clearFieldError('fatFoodId')
+                    }}
+                  />
+                )}
+              </form.Field>
             </div>
           )}
 
