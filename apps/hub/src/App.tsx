@@ -1,0 +1,57 @@
+import { getMassMealUrl } from './appLinks'
+
+export function App() {
+  const massMealUrl = getMassMealUrl(import.meta.env.VITE_MASSMEAL_URL)
+
+  return (
+    <main className="page-shell">
+      <header className="topbar">
+        <a className="brand" href="/" aria-label="PDMMaxing, accueil">
+          <span className="brand-mark" aria-hidden="true">p</span>
+          <span>pdm<span className="brand-light">maxing</span></span>
+        </a>
+        <span className="topbar-note"><span className="status-dot" /> Outils indépendants, réunis au même endroit</span>
+      </header>
+
+      <section className="hero" aria-labelledby="hero-title">
+        <p className="eyebrow"><span /> VOTRE PROGRESSION, SANS DÉTOUR</p>
+        <h1 id="hero-title">Tout ce qu’il faut.<br /><em>Rien de superflu.</em></h1>
+        <p className="hero-copy">
+          Des outils utiles pour accompagner votre entraînement, votre alimentation et votre progression.
+        </p>
+      </section>
+
+      <section className="apps-section" aria-labelledby="apps-title">
+        <div className="section-heading">
+          <div>
+            <p className="section-kicker">LE HUB</p>
+            <h2 id="apps-title">Vos applications</h2>
+          </div>
+          <span className="app-count">01 disponible</span>
+        </div>
+
+        <a className="app-card" href={massMealUrl} aria-label="Ouvrir MassMeal">
+          <span className="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 7c-8.3 0-15 6.7-15 15 0 9.2 7.6 17 15 19 7.4-2 15-9.8 15-19 0-8.3-6.7-15-15-15Z" />
+              <path d="M24 12v24M15 20c4 0 7 3 9 7 2-4 5-7 9-7" />
+            </svg>
+          </span>
+          <span className="card-content">
+            <span className="card-meta"><span className="card-status" /> NUTRITION</span>
+            <span className="card-title">MassMeal</span>
+            <span className="card-description">Composez un repas adapté à vos objectifs de prise de masse.</span>
+          </span>
+          <span className="card-action" aria-hidden="true">↗</span>
+        </a>
+
+        <p className="apps-footnote">MassMeal est la première application du hub.</p>
+      </section>
+
+      <footer className="footer">
+        <span>pdmmaxing <span className="footer-divider">/</span> des outils pour avancer</span>
+        <span>Fait pour votre progression.</span>
+      </footer>
+    </main>
+  )
+}
