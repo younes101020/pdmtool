@@ -3,13 +3,17 @@
   "private": true,
   "packageManager": "pnpm@12.21.0",
   "scripts": {
-    "dev": "pnpm --parallel --filter massmeal --filter pdmmaxing-hub run dev",
+    "dev": "pnpm --parallel --filter massmeal --filter pdmmaxing-hub --filter physiq run dev",
     "dev:hub": "pnpm --filter pdmmaxing-hub run dev",
     "dev:massmeal": "pnpm --filter massmeal run dev",
+    "dev:physiq": "pnpm --dir apps/physiq run dev",
     "build": "pnpm --recursive --if-present run build",
+    "build:physiq": "pnpm --dir apps/physiq run build",
     "test": "pnpm --recursive --if-present run test",
+    "test:physiq": "pnpm --dir apps/physiq run test",
     "test:e2e": "pnpm --filter massmeal run test:e2e",
     "typecheck": "pnpm --recursive --if-present run typecheck",
+    "typecheck:physiq": "pnpm --dir apps/physiq run typecheck",
     "lint": "pnpm --recursive --if-present run lint"
   }
 }

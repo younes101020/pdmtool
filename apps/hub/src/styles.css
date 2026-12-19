@@ -198,6 +198,10 @@ h2 {
   transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
+.app-card + .app-card {
+  margin-top: 12px;
+}
+
 .app-card:hover {
   transform: translateY(-2px);
   border-color: rgb(195 221 132 / 45%);

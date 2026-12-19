@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: physiq
+      POSTGRES_USER: physiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U physiq -d physiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/physiq/apps/api/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://physiq:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}@postgres:5432/physiq
+      BETTER_AUTH_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+      WEB_ORIGIN: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+      WEB_APP_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env.production}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:?Set STRIPE_SECRET_KEY in .env.production}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:?Set STRIPE_WEBHOOK_SECRET in .env.production}
+      S3_ENDPOINT: ${S3_ENDPOINT:?Set S3_ENDPOINT in .env.production}
+      S3_BUCKET: ${S3_BUCKET:?Set S3_BUCKET in .env.production}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Set S3_ACCESS_KEY in .env.production}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Set S3_SECRET_KEY in .env.production}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      API_PORT: 3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/physiq/apps/web/Dockerfile
+      args:
+        VITE_API_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  postgres-data:

@@ -1,2 +1,6 @@
 packages:
   - apps/*
+  - apps/physiq/apps/*
+  - apps/physiq/packages/*
+allowBuilds:
+  esbuild: true

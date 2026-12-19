@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_MASSMEAL_URL?: string
+  readonly VITE_PHYSIQ_URL?: string
 }
 
 interface ImportMeta {

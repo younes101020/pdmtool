@@ -1,7 +1,8 @@
-import { getMassMealUrl } from './appLinks'
+import { getMassMealUrl, getPhysiqUrl } from './appLinks'
 
 export function App() {
   const massMealUrl = getMassMealUrl(import.meta.env.VITE_MASSMEAL_URL)
+  const physiqUrl = getPhysiqUrl(import.meta.env.VITE_PHYSIQ_URL)
 
   return (
     <main className="page-shell">
@@ -27,7 +28,7 @@ export function App() {
             <p className="section-kicker">LE HUB</p>
             <h2 id="apps-title">Vos applications</h2>
           </div>
-          <span className="app-count">01 disponible</span>
+          <span className="app-count">02 disponibles</span>
         </div>
 
         <a className="app-card" href={massMealUrl} aria-label="Ouvrir MassMeal">
@@ -45,7 +46,21 @@ export function App() {
           <span className="card-action" aria-hidden="true">↗</span>
         </a>
 
-        <p className="apps-footnote">MassMeal est la première application du hub.</p>
+        <a className="app-card" href={physiqUrl} aria-label="Ouvrir PHYSIQ">
+          <span className="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 22v4M12 18v12M36 18v12M40 22v4M12 24h24M17 24v-9M31 24v-9" />
+            </svg>
+          </span>
+          <span className="card-content">
+            <span className="card-meta"><span className="card-status" /> ENTRAÎNEMENT</span>
+            <span className="card-title">PHYSIQ</span>
+            <span className="card-description">Générez des programmes de musculation adaptés à vos objectifs.</span>
+          </span>
+          <span className="card-action" aria-hidden="true">↗</span>
+        </a>
+
+        <p className="apps-footnote">MassMeal et PHYSIQ sont les applications disponibles dans le hub.</p>
       </section>
 
       <footer className="footer">
