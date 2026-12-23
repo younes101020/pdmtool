@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { fromNodeHeaders } from "better-auth/node";
 import { and, desc, eq } from "drizzle-orm";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
@@ -15,7 +14,6 @@ import {
   type SupportRequest,
 } from "@physiq/shared";
 import type { AppConfig } from "./config.js";
-import { createAuth } from "./auth.js";
 import { createDatabase } from "./db/client.js";
 import {
   generationCreditBalances,
@@ -38,35 +36,36 @@ import {
 } from "./billing.js";
 
 type Database = ReturnType<typeof createDatabase>["db"];
-type Auth = ReturnType<typeof createAuth>;
-
 export type AppDependencies = {
   config: AppConfig;
   db: Database;
-  auth: Auth;
+  auth?: unknown;
   storage: PhotoStorage;
   generateProgram?: typeof generateTrainingProgram;
   sendSupportEmail?: SupportEmailSender;
   close?: () => Promise<void>;
 };
 
-async function authenticatedUserId(
-  request: FastifyRequest,
-  auth: Auth,
-): Promise<string | null> {
-  const session = await authenticatedSession(request, auth);
-  return session?.user.id ?? null;
+async function authenticatedUserId(request: FastifyRequest): Promise<string | null> {
+  const session = await authenticatedSession(request);
+  return session?.user?.id ?? null;
 }
 
-async function authenticatedSession(request: FastifyRequest, auth: Auth) {
-
-  return auth.api.getSession({ headers: fromNodeHeaders(request.headers) });
-
+async function authenticatedSession(request: FastifyRequest) {
+  const centralAuthUrl = (request.server as unknown as { centralAuthUrl: string }).centralAuthUrl;
+  const response = await fetch(
+    `${centralAuthUrl}/api/auth/get-session`,
+    { headers: { cookie: request.headers.cookie ?? "" } },
+  );
+  if (!response.ok) return null;
+  const session = await response.json() as { user?: { id: string; email: string } } | null;
+  return session?.user ? { user: session.user } : null;
 }
 
 export function createApp(dependencies: AppDependencies): FastifyInstance {
-  const { config, db, auth, storage } = dependencies;
+  const { config, db, storage } = dependencies;
   const app = Fastify({ logger: true, bodyLimit: MAX_PHOTO_BYTES + 1024 });
+  (app as unknown as { centralAuthUrl: string }).centralAuthUrl = config.CENTRAL_AUTH_URL;
   const stripe = createStripeClient(config);
   const sendSupportEmail = dependencies.sendSupportEmail ?? createSupportEmailSender(config);
 
@@ -87,7 +86,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   app.get("/api/health", async () => ({ status: "ok" }));
 
   app.post<{ Body: SupportRequest }>("/api/support", async (request, reply) => {
-    const session = await authenticatedSession(request, auth);
+    const session = await authenticatedSession(request);
 
     if (!session) return reply.code(401).send({ error: "Authentication required." });
 
@@ -116,7 +115,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
     });
 
     billingRoutes.get("/api/billing/credits", async (request, reply) => {
-      const userId = await authenticatedUserId(request, auth);
+      const userId = await authenticatedUserId(request);
       if (!userId) return reply.code(401).send({ error: "Authentication required." });
       const [balance] = await db
         .select({ credits: generationCreditBalances.credits })
@@ -127,7 +126,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
     });
 
     billingRoutes.post("/api/billing/checkout", async (request, reply) => {
-      const userId = await authenticatedUserId(request, auth);
+      const userId = await authenticatedUserId(request);
       if (!userId) return reply.code(401).send({ error: "Authentication required." });
       if (!stripe) {
         return reply.code(503).send({ error: "Les paiements Stripe ne sont pas configurés." });
@@ -197,42 +196,15 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
     );
   });
 
-  app.route({
-    method: ["GET", "POST", "OPTIONS"],
-    url: "/api/auth/*",
-    handler: async (request, reply) => {
-      const headers = fromNodeHeaders(request.headers);
-      headers.delete("content-length");
-      const body =
-        request.method === "GET" || request.method === "HEAD" || request.body === undefined
-          ? undefined
-          : JSON.stringify(request.body);
-      const requestInit: RequestInit = { method: request.method, headers };
-      if (body !== undefined) requestInit.body = body;
-      const authRequest = new Request(
-        new URL(request.raw.url ?? "/api/auth", config.BETTER_AUTH_URL),
-        requestInit,
-      );
-      const response = await auth.handler(authRequest);
-      const cookies = response.headers.getSetCookie();
-      response.headers.forEach((value, key) => {
-        if (key !== "set-cookie") reply.header(key, value);
-      });
-      if (cookies.length > 0) reply.header("set-cookie", cookies);
-      reply.code(response.status);
-      return reply.send(Buffer.from(await response.arrayBuffer()));
-    },
-  });
-
   app.get("/api/profile", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const [profile] = await db.select().from(profiles).where(eq(profiles.userId, userId)).limit(1);
     return { profile: profile ?? null };
   });
 
   app.put<{ Body: ProfileInput }>("/api/profile", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const parsed = profileSchema.safeParse(request.body);
     if (!parsed.success) {
@@ -252,7 +224,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   });
 
   app.get("/api/photos", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const ownPhotos = await db.select().from(photos).where(eq(photos.userId, userId));
     const results = await Promise.all(
@@ -267,7 +239,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   });
 
   app.post<{ Querystring: { type?: string } }>("/api/photos", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const type = photoTypeSchema.safeParse(request.query.type);
     if (!type.success) return reply.code(400).send({ error: "A valid photo type is required." });
@@ -318,7 +290,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   });
 
   app.delete<{ Params: { type: string } }>("/api/photos/:type", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const type = photoTypeSchema.safeParse(request.params.type);
     if (!type.success) return reply.code(400).send({ error: "Invalid photo type." });
@@ -335,7 +307,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   });
 
   app.get("/api/programs", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     return {
       programs: await db
@@ -347,7 +319,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   });
 
   app.get("/api/programs/current", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const [program] = await db
       .select()
@@ -359,7 +331,7 @@ export function createApp(dependencies: AppDependencies): FastifyInstance {
   });
 
   app.post("/api/programs/generate", async (request, reply) => {
-    const userId = await authenticatedUserId(request, auth);
+    const userId = await authenticatedUserId(request);
     if (!userId) return reply.code(401).send({ error: "Authentication required." });
     const [creditBalance] = await db
       .select({ credits: generationCreditBalances.credits })

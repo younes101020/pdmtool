@@ -2,8 +2,7 @@ import { z } from "zod";
 
 const configSchema = z.object({
   DATABASE_URL: z.string().url(),
-  BETTER_AUTH_SECRET: z.string().min(32),
-  BETTER_AUTH_URL: z.string().url(),
+  CENTRAL_AUTH_URL: z.string().url().default("http://127.0.0.1:3100"),
   OPENAI_API_KEY: z.string().optional().default(""),
   OPENAI_MODEL: z.string().min(1).default("gpt-4o-mini"),
   STRIPE_SECRET_KEY: z.string().optional().default(""),

@@ -15,6 +15,24 @@ services:
       retries: 10
       start_period: 10s
 
+  hub-api:
+      build:
+        context: ../..
+        dockerfile: apps/hub-api/Dockerfile
+      restart: unless-stopped
+      environment:
+        DATABASE_URL: postgresql://physiq:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}@postgres:5432/physiq
+        BETTER_AUTH_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}/auth
+        BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env.production}
+        HUB_ORIGIN: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+        PHYSIQ_ORIGIN: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+        API_PORT: 3100
+      depends_on:
+        postgres:
+          condition: service_healthy
+      ports:
+        - "127.0.0.1:3100:3100"
+
   api:
     build:
       context: ../..
@@ -25,7 +43,7 @@ services:
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://physiq:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}@postgres:5432/physiq
-      BETTER_AUTH_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
+      CENTRAL_AUTH_URL: http://hub-api:3100
       WEB_ORIGIN: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
       WEB_APP_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env.production}
       OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env.production}

@@ -3,8 +3,9 @@
   "private": true,
   "packageManager": "pnpm@12.21.0",
   "scripts": {
-    "dev": "pnpm --parallel --filter massmeal --filter pdmmaxing-hub --filter physiq run dev",
+    "dev": "pnpm --parallel --filter massmeal --filter pdmmaxing-hub --filter pdmmaxing-hub-api --filter physiq run dev",
     "dev:hub": "pnpm --filter pdmmaxing-hub run dev",
+    "dev:hub-api": "pnpm --filter pdmmaxing-hub-api run dev",
     "dev:massmeal": "pnpm --filter massmeal run dev",
     "dev:physiq": "pnpm --dir apps/physiq run dev",
     "build": "pnpm --recursive --if-present run build",

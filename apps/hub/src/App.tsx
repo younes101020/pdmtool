@@ -1,8 +1,18 @@
+import { useState } from 'react'
 import { getMassMealUrl, getPhysiqUrl } from './appLinks'
+import { AuthPanel } from './components/AuthPanel'
+import { authClient } from './lib/auth'
 
 export function App() {
   const massMealUrl = getMassMealUrl(import.meta.env.VITE_MASSMEAL_URL)
   const physiqUrl = getPhysiqUrl(import.meta.env.VITE_PHYSIQ_URL)
+  const { data: session } = authClient.useSession()
+  const [authOpen, setAuthOpen] = useState(false)
+
+  async function signOut() {
+    await authClient.signOut()
+    window.location.reload()
+  }
 
   return (
     <main className="page-shell">
@@ -11,8 +21,24 @@ export function App() {
           <span className="brand-mark" aria-hidden="true">p</span>
           <span>pdm<span className="brand-light">maxing</span></span>
         </a>
-        <span className="topbar-note"><span className="status-dot" /> Outils indépendants, réunis au même endroit</span>
+        <div className="topbar-actions">
+          <span className="topbar-note"><span className="status-dot" /> Outils indépendants, réunis au même endroit</span>
+          {session?.user ? (
+            <button className="auth-button" type="button" onClick={() => void signOut()}>
+              {session.user.name || session.user.email} · Déconnexion
+            </button>
+          ) : (
+            <button className="auth-button" type="button" onClick={() => setAuthOpen(true)}>Se connecter</button>
+          )}
+        </div>
       </header>
+      {authOpen && (
+        <div className="auth-overlay" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setAuthOpen(false)
+        }}>
+          <AuthPanel onClose={() => setAuthOpen(false)} />
+        </div>
+      )}
 
       <section className="hero" aria-labelledby="hero-title">
         <p className="eyebrow"><span /> VOTRE PROGRESSION, SANS DÉTOUR</p>

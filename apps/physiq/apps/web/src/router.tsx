@@ -15,7 +15,6 @@ import { LogOut, WifiOff } from "lucide-react";
 import { Button } from "./components/ui/button.js";
 import { authClient } from "./lib/auth.js";
 import { apiRequest } from "./lib/api.js";
-import { AuthPage } from "./pages/auth-page.js";
 import { ProfilePage } from "./pages/profile-page.js";
 import { ProgramPage } from "./pages/program-page.js";
 import { SupportPage } from "./pages/support-page.js";
@@ -146,10 +145,18 @@ function RootLayout() {
 }
 
 const rootRoute = createRootRoute({ component: RootLayout });
+
+function HubRedirect() {
+  useEffect(() => {
+    window.location.assign(import.meta.env.VITE_HUB_URL ?? "http://127.0.0.1:5174");
+  }, []);
+  return <main className="grid min-h-screen place-items-center text-muted">Redirection vers PDMMaxing…</main>;
+}
+
 const authRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: AuthPage,
+  component: HubRedirect,
 });
 const profileRoute = createRoute({
   getParentRoute: () => rootRoute,

@@ -87,6 +87,117 @@ a {
   font-size: 12px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.auth-button {
+  border: 1px solid rgb(195 221 132 / 35%);
+  border-radius: 999px;
+  background: transparent;
+  color: #dfe8df;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.auth-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(5 10 8 / 72%);
+  backdrop-filter: blur(8px);
+}
+
+.auth-panel {
+  position: relative;
+  width: min(100%, 430px);
+  border: 1px solid rgb(223 235 220 / 14%);
+  border-radius: 16px;
+  background: #17221d;
+  padding: 32px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
+}
+
+.auth-panel h2 {
+  margin: 8px 0 20px;
+  font-size: 28px;
+}
+
+.auth-close {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  border: 0;
+  background: transparent;
+  color: #aeb9b1;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.auth-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #8d9991;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.auth-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--green);
+  color: #fff;
+}
+
+.auth-panel form,
+.auth-panel label {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-panel form {
+  gap: 14px;
+}
+
+.auth-panel label {
+  color: #b6c0b8;
+  font-size: 12px;
+}
+
+.auth-panel input {
+  border: 1px solid rgb(223 235 220 / 15%);
+  border-radius: 8px;
+  background: #111a16;
+  color: #fff;
+  padding: 11px 12px;
+}
+
+.auth-error {
+  color: #ffaaa8;
+  font-size: 12px;
+}
+
+.auth-submit {
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #18251b;
+  padding: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .status-dot,
 .card-status {
   width: 7px;

@@ -4,7 +4,6 @@ import { inArray } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import Stripe from "stripe";
 import { createApp } from "../src/app.js";
-import { createAuth } from "../src/auth.js";
 import { loadConfig } from "../src/config.js";
 import { createDatabase } from "../src/db/client.js";
 import { photos, users } from "../src/db/schema.js";
@@ -26,7 +25,6 @@ const config = {
 };
 const { db, pool } = createDatabase(config);
 const storage = createStorage(config);
-const auth = createAuth(config, db);
 const stripe = new Stripe(config.STRIPE_SECRET_KEY);
 let generationMode: "configured-failure" | "success" = "configured-failure";
 const testProgram: TrainingProgram = {
@@ -67,7 +65,6 @@ const testProgram: TrainingProgram = {
 const app: FastifyInstance = createApp({
   config,
   db,
-  auth,
   storage,
   sendSupportEmail: async (request) => {
     supportEmailRequests.push(request);

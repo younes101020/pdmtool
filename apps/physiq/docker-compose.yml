@@ -31,6 +31,23 @@ services:
       timeout: 5s
       retries: 10
 
+  hub-api:
+      profiles: ["app"]
+      build:
+        context: ../..
+        dockerfile: apps/hub-api/Dockerfile
+      environment:
+        DATABASE_URL: postgresql://physiq:physiq@postgres:5432/physiq
+        BETTER_AUTH_URL: http://localhost:3100
+        HUB_ORIGIN: http://localhost:5174
+        PHYSIQ_ORIGIN: http://localhost:5175
+        BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in apps/hub-api/.env}
+      depends_on:
+        postgres:
+          condition: service_healthy
+      ports:
+        - "3100:3100"
+
   api:
     profiles: ["app"]
     build:
@@ -39,7 +56,7 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql://physiq:physiq@postgres:5432/physiq
-      BETTER_AUTH_URL: http://localhost:3000
+      CENTRAL_AUTH_URL: http://hub-api:3100
       S3_ENDPOINT: http://s3mock:9090
       WEB_ORIGIN: http://localhost:8080
     depends_on:
