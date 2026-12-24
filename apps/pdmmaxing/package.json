@@ -14,6 +14,7 @@
     "test:e2e": "pnpm run build && playwright test"
   },
   "dependencies": {
+    "@pdm/theme": "workspace:*",
     "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-router": "^1.171.0",
     "react": "^19.3.1",

@@ -10,7 +10,7 @@
     "dev:physiq": "pnpm --dir apps/physiq run dev",
     "build": "pnpm --recursive --if-present run build",
     "build:physiq": "pnpm --dir apps/physiq run build",
-    "test": "pnpm --recursive --if-present run test",
+    "test": "pnpm --filter pdmmaxing-hub run test && pnpm --filter massmeal run test && pnpm --dir apps/physiq run test && pnpm --filter @pdm/theme run test",
     "test:physiq": "pnpm --dir apps/physiq run test",
     "test:e2e": "pnpm --filter massmeal run test:e2e",
     "typecheck": "pnpm --recursive --if-present run typecheck",

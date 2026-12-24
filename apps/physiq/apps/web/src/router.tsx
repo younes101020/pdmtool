@@ -14,6 +14,7 @@ import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tan
 import { LogOut, WifiOff } from "lucide-react";
 import { Button } from "./components/ui/button.js";
 import { authClient } from "./lib/auth.js";
+import { ThemeSelector } from "@pdm/theme/selector";
 import { apiRequest } from "./lib/api.js";
 import { ProfilePage } from "./pages/profile-page.js";
 import { ProgramPage } from "./pages/program-page.js";
@@ -125,6 +126,7 @@ function RootLayout() {
                 <LogOut size={17} />
                 <span className="hidden sm:inline">Quitter</span>
               </Button>
+              <ThemeSelector />
             </nav>
             <div className="basis-full pb-2 sm:hidden">{creditsIndicator}</div>
           </div>

@@ -16,6 +16,38 @@
   --display: "Avenir Next", "Segoe UI", sans-serif;
 }
 
+:root[data-theme="light"] {
+  color: #17231d;
+  background: #f4f7f1;
+  --muted: #667269;
+  --green: #52703f;
+  --line: rgb(23 35 29 / 14%);
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(82 112 63 / 12%), transparent 50%),
+    #f4f7f1;
+}
+
+:root[data-theme="light"] .brand,
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2 {
+  color: #17231d;
+}
+
+:root[data-theme="light"] .brand-light,
+:root[data-theme="light"] .topbar-note,
+:root[data-theme="light"] .hero-copy,
+:root[data-theme="light"] .card-description {
+  color: #667269;
+}
+
+:root[data-theme="light"] .app-card {
+  background: rgb(255 255 255 / 72%);
+  border-color: rgb(23 35 29 / 14%);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -32,6 +64,39 @@ body {
 button,
 a {
   font: inherit;
+}
+
+.theme-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.theme-selector legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.theme-selector button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #9aa59d;
+  padding: 5px 7px;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.theme-selector button[aria-pressed="true"] {
+  background: var(--green);
+  color: #18251b;
 }
 
 .page-shell {

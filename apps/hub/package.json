@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@pdm/theme": "workspace:*",
     "better-auth": "^1.3.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -20,6 +20,18 @@
   --display: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
+:root[data-theme="dark"] {
+  color: #edf3ee;
+  background: #17231f;
+  --ink: #edf3ee;
+  --muted: #aab5ad;
+  --line: #39473f;
+  --green: #d9f27e;
+  --lime: #d9f27e;
+  --paper: #22312b;
+  --canvas: #17231f;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -62,6 +74,38 @@ button {
 ::selection {
   color: var(--ink);
   background: var(--lime);
+}
+
+.theme-selector {
+  display: inline-flex;
+  gap: 3px;
+  margin: 0 0 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.theme-selector legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.theme-selector button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 7px;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.theme-selector button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #172b27;
 }
 
 @media (prefers-reduced-motion: reduce) {

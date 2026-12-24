@@ -1,4 +1,5 @@
 import { Link, Outlet } from '@tanstack/react-router'
+import { ThemeSelector } from '@pdm/theme/selector'
 
 export function RootLayout() {
   return (
@@ -13,6 +14,7 @@ export function RootLayout() {
         <div className="header-note">
           <span className="status-dot" />
           <span>Vos données restent sur cet appareil</span>
+          <ThemeSelector />
         </div>
       </header>
       <Outlet />

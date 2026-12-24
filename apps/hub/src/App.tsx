@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { getMassMealUrl, getPhysiqUrl } from './appLinks'
 import { AuthPanel } from './components/AuthPanel'
 import { authClient } from './lib/auth'
+import { ThemeSelector } from '@pdm/theme/selector'
 
 export function App() {
   const massMealUrl = getMassMealUrl(import.meta.env.VITE_MASSMEAL_URL)
@@ -23,6 +24,7 @@ export function App() {
         </a>
         <div className="topbar-actions">
           <span className="topbar-note"><span className="status-dot" /> Outils indépendants, réunis au même endroit</span>
+          <ThemeSelector />
           {session?.user ? (
             <button className="auth-button" type="button" onClick={() => void signOut()}>
               {session.user.name || session.user.email} · Déconnexion

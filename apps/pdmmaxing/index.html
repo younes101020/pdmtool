@@ -6,6 +6,15 @@
     <meta name="description" content="Composez un repas de prise de masse adapté à vos objectifs." />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('pdmmaxing.theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>MassMeal — votre repas, vos objectifs</title>
   </head>
   <body>

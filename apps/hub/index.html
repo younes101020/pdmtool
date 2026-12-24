@@ -5,6 +5,15 @@
     <meta name="theme-color" content="#111a16" />
     <meta name="description" content="Des outils simples pour accompagner votre progression en musculation." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('pdmmaxing.theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>PDMMaxing — vos outils de progression</title>
   </head>
   <body>

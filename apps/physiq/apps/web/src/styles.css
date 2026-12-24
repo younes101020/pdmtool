@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #101512;
-  --color-panel: #181f1b;
-  --color-panel-soft: #222b25;
-  --color-line: #303a33;
-  --color-muted: #a4aea7;
-  --color-lime: #a9e676;
+  --color-ink: var(--theme-ink);
+  --color-panel: var(--theme-panel);
+  --color-panel-soft: var(--theme-panel-soft);
+  --color-line: var(--theme-line);
+  --color-muted: var(--theme-muted);
+  --color-lime: var(--theme-lime);
 }
 
 :root {
@@ -15,6 +15,23 @@
   background: #101512;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --theme-ink: #101512;
+  --theme-panel: #181f1b;
+  --theme-panel-soft: #222b25;
+  --theme-line: #303a33;
+  --theme-muted: #a4aea7;
+  --theme-lime: #a9e676;
+}
+
+:root[data-theme="light"] {
+  color: #17231d;
+  background: #f3f5f2;
+  --theme-ink: #f3f5f2;
+  --theme-panel: #ffffff;
+  --theme-panel-soft: #e9eee8;
+  --theme-line: #d1d8d1;
+  --theme-muted: #59665d;
+  --theme-lime: #52703f;
 }
 
 .font-logo {
@@ -37,4 +54,36 @@ textarea {
 ::selection {
   color: #101512;
   background: #a9e676;
+}
+
+.theme-selector {
+  display: inline-flex;
+  gap: 3px;
+  margin: 0 0 0 8px;
+  border: 1px solid #303a33;
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.theme-selector legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.theme-selector button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #a4aea7;
+  padding: 5px 7px;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.theme-selector button[aria-pressed="true"] {
+  background: #a9e676;
+  color: #101512;
 }

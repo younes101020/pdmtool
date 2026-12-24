@@ -26,6 +26,12 @@ Pour configurer les cibles du hub localement, copier `apps/hub/.env.example` ver
 
 PHYSIQ conserve sa structure interne `apps/physiq/apps/{web,api}` et `apps/physiq/packages/shared`, découverte comme workspaces pnpm depuis la racine. Ses services locaux peuvent nécessiter Docker Compose, PostgreSQL et les variables décrites dans [`apps/physiq/README.md`](./apps/physiq/README.md).
 
+## Thèmes
+
+Hub, pdmmaxing/MassMeal et PHYSIQ utilisent le package [`packages/theme/`](./packages/theme/) avec les modes Clair, Sombre et Système. La préférence est enregistrée sous la clé `pdmmaxing.theme` dans `localStorage`.
+
+La préférence est synchronisée entre onglets/apps lorsque celles-ci sont servies depuis la même origine. En développement, les ports distincts sont des origines distinctes pour `localStorage`; utilisez un reverse proxy same-origin pour tester cette synchronisation. Les domaines séparés ne partagent pas `localStorage`.
+
 ## Vérifications
 
 ```sh

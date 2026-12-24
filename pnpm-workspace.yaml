@@ -1,5 +1,6 @@
 packages:
   - apps/*
+  - packages/*
   - apps/physiq/apps/*
   - apps/physiq/packages/*
 allowBuilds:
